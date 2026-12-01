@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063D2E">
+  <meta name="description"
+        content="Portal de informes MACDESA: KPIs y Costos, OPEX 2026 y Valorización de Contratas.">
+  <title>MACDESA | Portal de Informes</title>
+
+  <style>
+    :root {
+      --verde-oscuro: #063D2E;
+      --verde-medio: #086747;
+      --verde-claro: #E8F3EC;
+      --dorado: #D7AC43;
+      --dorado-claro: #F4DE9E;
+      --fondo: #F4F7F2;
+      --texto: #173B2E;
+      --gris: #60766B;
+      --borde: #DBE5DD;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 5% 15%,
+          rgba(215,172,67,.15), transparent 29%),
+        linear-gradient(145deg,
+          #EAF3EC, #FAFBF7 55%, #F2F7EE);
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid #E1B647;
+      outline-offset: 3px;
+    }
+
+    .franja-dorada {
+      height: 6px;
+      background: linear-gradient(
+        90deg, #9E7420, #F8E5A1, #C0912D
+      );
+    }
+
+    .cabecera {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        118deg, #032F23, #07533A 63%, #0B7953
+      );
+      border-bottom: 4px solid var(--dorado);
+      color: #FFFFFF;
+    }
+
+    .cabecera::after {
+      content: "";
+      position: absolute;
+      width: 470px;
+      height: 470px;
+      top: -330px;
+      right: -95px;
+      border: 54px solid rgba(245,207,111,.09);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .cabecera-contenido {
+      position: relative;
+      z-index: 1;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      width: 98px;
+      height: 98px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 5px;
+      border: 3px solid var(--dorado);
+      border-radius: 50%;
+      box-shadow: 0 6px 22px rgba(0,0,0,.3);
+      flex-shrink: 0;
+    }
+
+    .marca {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .marca .antetitulo {
+      color: var(--dorado-claro);
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .marca h1 {
+      margin: 4px 0 7px;
+      font-size: clamp(25px, 3vw, 39px);
+      line-height: 1.1;
+    }
+
+    .marca p {
+      margin: 0;
+      color: #D8E8DE;
+      font-size: 14px;
+    }
+
+    .indicador {
+      border: 1px solid rgba(237,203,117,.5);
+      background: rgba(2,31,23,.3);
+      color: var(--dorado-claro);
+      border-radius: 100px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .contenedor {
+      max-width: 1480px;
+      padding: 30px 24px 48px;
+      margin: 0 auto;
+    }
+
+    .introduccion {
+      margin-bottom: 22px;
+    }
+
+    .introduccion h2 {
+      margin: 0 0 7px;
+      font-size: 23px;
+    }
+
+    .introduccion p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .informes {
+      display: grid;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .informe-boton {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      width: 100%;
+      text-align: left;
+      text-decoration: none;
+      padding: 19px 18px;
+      background: #FFFFFF;
+      border: 1px solid var(--borde);
+      border-radius: 15px;
+      color: var(--texto);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(15,70,43,.055);
+      transition:
+        transform .15s,
+        border-color .15s,
+        background .15s;
+    }
+
+    .informe-boton:hover {
+      transform: translateY(-2px);
+      border-color: var(--dorado);
+    }
+
+    .informe-boton[aria-current="true"] {
+      border: 2px solid var(--dorado);
+      padding: 18px 17px;
+      background: linear-gradient(
+        115deg, #ECF7ED, #FFF8E6
+      );
+      box-shadow: 0 7px 24px rgba(171,128,27,.14);
+    }
+
+    .numero {
+      display: grid;
+      place-items: center;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: var(--verde-claro);
+      color: var(--verde-medio);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .informe-boton[aria-current="true"] .numero {
+      background: var(--verde-medio);
+      color: var(--dorado-claro);
+    }
+
+    .nombre-informe {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .detalle-informe {
+      display: block;
+      margin-top: 5px;
+      color: var(--gris);
+      font-size: 12px;
+    }
+
+    .visor {
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid #CADCCF;
+      border-radius: 17px;
+      box-shadow: 0 17px 45px rgba(6,61,46,.1);
+    }
+
+    .visor-cabecera {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding: 17px 20px;
+      border-bottom: 1px solid #E0E9E1;
+      background: #FFFFFF;
+    }
+
+    .visor-cabecera h3 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .visor-cabecera p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--gris);
+    }
+
+    .abrir-powerbi {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 40px;
+      padding: 10px 15px;
+      background: var(--verde-oscuro);
+      color: #FFFFFF;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .abrir-powerbi:hover {
+      background: var(--verde-medio);
+    }
+
+    .marco-powerbi {
+      display: block;
+      width: 100%;
+      height: clamp(560px, 75vh, 950px);
+      border: 0;
+      background: #F5F7F5;
+    }
+
+    .aviso {
+      margin: 15px 0 0;
+      padding: 12px 15px;
+      background: #FFF8E4;
+      border: 1px solid #E7D392;
+      border-radius: 9px;
+      color: #66501D;
+      font-size: 12px;
+    }
+
+    .pie {
+      margin-top: 30px;
+      padding-top: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid #D6E5DA;
+      color: var(--gris);
+      font-size: 12px;
+    }
+
+    .pie strong {
+      color: var(--verde-medio);
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 900px) {
+      .informes {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .informe-boton { padding: 13px; }
+
+      .informe-boton[aria-current="true"] {
+        padding: 12px;
+      }
+
+      .indicador { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .cabecera-contenido {
+        padding: 22px 15px;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 70px;
+        height: 70px;
+      }
+
+      .marca .antetitulo {
+        font-size: 9px;
+        letter-spacing: 1.1px;
+      }
+
+      .marca h1 { font-size: 22px; }
+      .marca p { font-size: 11px; }
+
+      .contenedor {
+        padding: 22px 12px 30px;
+      }
+
+      .introduccion h2 { font-size: 20px; }
+      .visor-cabecera { padding: 15px; }
+      .visor-cabecera h3 { font-size: 18px; }
+      .abrir-powerbi { width: 100%; }
+
+      .marco-powerbi {
+        height: 70vh;
+        min-height: 470px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="franja-dorada"></div>
+
+  <header class="cabecera">
+    <div class="cabecera-contenido">
+
+      <img
+        class="logo"
+        src="logo_macdesa.png"
+        alt="Logo oficial de MACDESA"
+      >
+
+      <div class="marca">
+        <div class="antetitulo">
+          Minería · Costos · Productividad
+        </div>
+
+        <h1>Portal de Informes MACDESA</h1>
+
+        <p>Minera Aurífera Cuatro de Enero S.A.</p>
+      </div>
+
+      <span class="indicador">
+        3 informes interactivos
+      </span>
+
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="introduccion">
+      <h2>Centro de control y análisis</h2>
+      <p>
+        Selecciona un informe para consultar sus
+        gráficos, indicadores y filtros de Power BI.
+      </p>
+    </section>
+
+    <nav class="informes"
+         aria-label="Seleccionar informe">
+
+      <a
+        class="informe-boton"
+        href="#kpis-costos"
+        data-informe="kpis-costos"
+        aria-current="true"
+      >
+        <span class="numero">01</span>
+        <span>
+          <span class="nombre-informe">
+            KPIs y Costos
+          </span>
+          <span class="detalle-informe">
+            Indicadores de gestión y costos operativos
+          </span>
+        </span>
+      </a>
+
+      <a
+        class="informe-boton"
+        href="#opex-2026"
+        data-informe="opex-2026"
+        aria-current="false"
+      >
+        <span class="numero">02</span>
+        <span>
+          <span class="nombre-informe">
+            OPEX 2026
+          </span>
+          <span class="detalle-informe">
+            Seguimiento de gastos operacionales
+          </span>
+        </span>
+      </a>
+
+      <a
+        class="informe-boton"
+        href="#valorizacion-contratas"
+        data-informe="valorizacion-contratas"
+        aria-current="false"
+      >
+        <span class="numero">03</span>
+        <span>
+          <span class="nombre-informe">
+            Valorización de Contratas
+          </span>
+          <span class="detalle-informe">
+            Control y seguimiento de valorizaciones
+          </span>
+        </span>
+      </a>
+
+    </nav>
+
+    <section
+      class="visor"
+      aria-label="Visualizador de Power BI"
+    >
+
+      <div class="visor-cabecera">
+        <div>
+          <h3 id="titulo-informe">
+            KPIs y Costos
+          </h3>
+
+          <p id="subtitulo-informe">
+            Indicadores de gestión y costos operativos
+          </p>
+        </div>
+
+        <a
+          id="enlace-directo"
+          class="abrir-powerbi"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://app.powerbi.com/view?r=eyJrIjoiYmQ3N2JmNmMtMWU2Mi00NWFjLTljYTUtZTgyY2E1MGM3MzhmIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9"
+        >
+          Abrir en Power BI ↗
+        </a>
+      </div>
+
+      <iframe
+        id="marco-informe"
+        class="marco-powerbi"
+        title="KPIs y Costos - Power BI"
+        src="https://app.powerbi.com/view?r=eyJrIjoiYmQ3N2JmNmMtMWU2Mi00NWFjLTljYTUtZTgyY2E1MGM3MzhmIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+
+    </section>
+
+    <p class="aviso">
+      Si un informe no se visualiza, haz clic en
+      «Abrir en Power BI». Su disponibilidad depende
+      de la publicación y de los permisos configurados.
+    </p>
+
+    <footer class="pie">
+      <strong>MACDESA</strong>
+
+      <span>
+        Portal de indicadores · Identidad verde y dorada
+      </span>
+
+      <span>
+        Diseñado para computadora y móvil
+      </span>
+    </footer>
+
+  </main>
+
+  <script>
+
+    // Los nombres corresponden al orden de los
+    // tres enlaces entregados por el usuario.
+
+    const informes = {
+
+      "kpis-costos": {
+        titulo: "KPIs y Costos",
+        subtitulo:
+          "Indicadores de gestión y costos operativos",
+        url: "https://app.powerbi.com/view?r=eyJrIjoiYmQ3N2JmNmMtMWU2Mi00NWFjLTljYTUtZTgyY2E1MGM3MzhmIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9"
+      },
+
+      "opex-2026": {
+        titulo: "OPEX 2026",
+        subtitulo:
+          "Seguimiento de gastos operacionales",
+        url: "https://app.powerbi.com/view?r=eyJrIjoiMjk2YjI0NjItM2VhMS00NDFkLTllOWEtZTVlZWM2MGQyMDlhIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9"
+      },
+
+      "valorizacion-contratas": {
+        titulo: "Valorización de Contratas",
+        subtitulo:
+          "Control y seguimiento de valorizaciones",
+        url: "https://app.powerbi.com/view?r=eyJrIjoiOGNjMTc0MjgtYTczMS00YjM1LTk5ZDktMWFmNjM0OTczOTY3IiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9"
+      }
+
+    };
+
+    let informeActivo = "kpis-costos";
+
+    const marco =
+      document.getElementById("marco-informe");
+
+    const botones =
+      document.querySelectorAll("[data-informe]");
+
+    function mostrarInforme() {
+
+      const id = location.hash.slice(1);
+
+      const elegido =
+        Object.hasOwn(informes, id)
+          ? id
+          : "kpis-costos";
+
+      const informe = informes[elegido];
+
+      document.getElementById(
+        "titulo-informe"
+      ).textContent = informe.titulo;
+
+      document.getElementById(
+        "subtitulo-informe"
+      ).textContent = informe.subtitulo;
+
+      document.getElementById(
+        "enlace-directo"
+      ).href = informe.url;
+
+      document.title =
+        informe.titulo + " | MACDESA";
+
+      botones.forEach(boton => {
+        boton.setAttribute(
+          "aria-current",
+          String(boton.dataset.informe === elegido)
+        );
+      });
+
+      if (informeActivo !== elegido) {
+        marco.src = informe.url;
+        marco.title =
+          informe.titulo + " - Power BI";
+
+        informeActivo = elegido;
+      }
+    }
+
+    window.addEventListener(
+      "hashchange",
+      mostrarInforme
+    );
+
+    mostrarInforme();
+
+  </script>
+
+</body>
+</html>
