@@ -1,2 +1,11 @@
 # macdesa-dashboard
 Dashboard interactivo 
+Valorización contratas
+https://app.powerbi.com/view?r=eyJrIjoiYmQ3N2JmNmMtMWU2Mi00NWFjLTljYTUtZTgyY2E1MGM3MzhmIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9
+kpis costos 
+https://app.powerbi.com/view?r=eyJrIjoiMjk2YjI0NjItM2VhMS00NDFkLTllOWEtZTVlZWM2MGQyMDlhIiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9
+Opex 2026
+https://app.powerbi.com/view?r=eyJrIjoiOGNjMTc0MjgtYTczMS00YjM1LTk5ZDktMWFmNjM0OTczOTY3IiwidCI6IjQ4YTViMjJlLWJjZTItNDFkNi1iYTEzLTQyNDk2MDAwZjNjYyIsImMiOjR9
+Dashboard
+https://rogermlenglish-glitch.github.io/macdesa-dashboard/
+
